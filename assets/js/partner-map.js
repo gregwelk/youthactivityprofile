@@ -16,7 +16,7 @@
     'united states': 'united states of america', 'usa': 'united states of america', 'us': 'united states of america',
     'uk': 'united kingdom', 'great britain': 'united kingdom', 'england': 'united kingdom', 'scotland': 'united kingdom', 'wales': 'united kingdom',
     'czech republic': 'czechia', 'south korea': 'south korea', 'republic of korea': 'south korea',
-    'ivory coast': "côte d'ivoire", 'turkey': 'turkey', 'türkiye': 'turkey', 'macedonia': 'north macedonia',
+    'ivory coast': "côte d'ivoire", 'turkey': 'turkey', 'türkiye': 'turkey', 'north macedonia': 'macedonia',
     'swaziland': 'eswatini', 'bosnia and herzegovina': 'bosnia and herz.', 'dominican republic': 'dominican rep.',
     'democratic republic of the congo': 'dem. rep. congo', 'central african republic': 'central african rep.'
   };
