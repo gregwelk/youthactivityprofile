@@ -53,4 +53,32 @@ document.addEventListener('DOMContentLoaded', function () {
         (x.link ? '<a href="' + esc(x.link) + '">' + esc(x.title) + '</a>' : esc(x.title)) + '</li>';
     }).join('');
   }
+
+  // Adoption stages: <ol class="stage-strip" data-stages="us"> or "intl" is filled from data/stages.js
+  document.querySelectorAll('[data-stages]').forEach(function (ol) {
+    var list = D.stages && D.stages[ol.getAttribute('data-stages')];
+    if (!list) return;
+    ol.innerHTML = list.map(function (st, i) {
+      var c = D.stageColors[i];
+      return '<li class="' + (i < 2 ? 'light' : 'dark') + '" style="background:' + c + '">' +
+        '<small>Stage ' + (i + 1) + '</small><b>' + esc(st.name) + '</b><span>' + esc(st.text) + '</span></li>';
+    }).join('');
+  });
+
+  // Form buttons: <a data-form="usPartnership"> gets its link from data/forms.js.
+  // Until a form link is pasted in there, the button offers an email to yap@iastate.edu instead.
+  document.querySelectorAll('[data-form]').forEach(function (a) {
+    var url = D.forms && D.forms[a.getAttribute('data-form')];
+    if (url) {
+      a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    } else {
+      a.href = 'mailto:yap@iastate.edu?subject=' + encodeURIComponent(a.getAttribute('data-subject') || 'Joining the YAP community');
+      var note = document.createElement('span');
+      note.className = 'form-soon';
+      note.textContent = ' (the online form is coming soon; this opens an email to yap@iastate.edu)';
+      note.style.cssText = 'display:block;font-size:.85rem;color:inherit;opacity:.8;margin-top:6px';
+      var row = a.closest('.btn-row');
+      (row || a).insertAdjacentElement('afterend', note);
+    }
+  });
 });

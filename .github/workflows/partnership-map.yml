@@ -1,0 +1,97 @@
+name: Update YAP Partnership map
+
+# Keeps data/us-partnership.csv (the hidden map at us/tracker/) up to date.
+# - repository_dispatch "yap-join": sent by the Power Automate flow for each "Join the YAP Partnership" response
+#   in which the person agreed to be shown on the map. The flow sends only public fields, never emails.
+# - workflow_dispatch: run by hand from the Actions tab to add, update or remove one entry.
+on:
+  repository_dispatch:
+    types: [yap-join]
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "School, district or organization name (exactly as it should appear)"
+        required: true
+      state:
+        description: "State (name or two-letter code)"
+        required: true
+      stage:
+        description: "Stage"
+        type: choice
+        options: [Exploring, Planning, Piloting, Implementing, Sustaining]
+        default: Exploring
+      role:
+        description: "Role"
+        type: choice
+        options: [Champion, Ambassador, Partner]
+        default: Champion
+      city:
+        description: "City (optional)"
+        required: false
+        default: ""
+      contact:
+        description: "Contact name to show (optional; only with their permission)"
+        required: false
+        default: ""
+      remove:
+        description: "Remove this entry from the map instead"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: partnership-map
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Update the map list
+        env:
+          PAYLOAD: ${{ toJSON(github.event.client_payload) }}
+          IN_NAME: ${{ inputs.name }}
+          IN_STATE: ${{ inputs.state }}
+          IN_STAGE: ${{ inputs.stage }}
+          IN_ROLE: ${{ inputs.role }}
+          IN_CITY: ${{ inputs.city }}
+          IN_CONTACT: ${{ inputs.contact }}
+          IN_REMOVE: ${{ inputs.remove }}
+          TZ: America/Chicago
+        run: |
+          git config user.name "YAP map bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          today=$(date +%F)
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            if [ "$GITHUB_EVENT_NAME" = "repository_dispatch" ]; then
+              python3 .github/scripts/update_partnership_map.py --payload "$PAYLOAD" --date "$today"
+            else
+              extra=""; [ "$IN_REMOVE" = "true" ] && extra="--remove"
+              python3 .github/scripts/update_partnership_map.py --name "$IN_NAME" --state "$IN_STATE" --stage "$IN_STAGE" \
+                --role "$IN_ROLE" --city "$IN_CITY" --contact "$IN_CONTACT" --date "$today" $extra
+            fi
+            git add data/us-partnership.csv
+            if git diff --cached --quiet; then echo "The map list is already up to date."; exit 0; fi
+            git commit -q -m "Update YAP Partnership map"
+            if git push -q origin HEAD:main; then echo "changed=true" >> "$GITHUB_ENV"; exit 0; fi
+            echo "Another update landed first; trying again ($attempt)."
+            sleep $((RANDOM % 6 + 2))
+          done
+          echo "::error::Could not save the map list after several tries."
+          exit 1
+
+      - name: Ask GitHub Pages to republish
+        if: env.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

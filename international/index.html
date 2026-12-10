@@ -21,7 +21,7 @@
       <ul>
         <li><a href="../index.html">Home</a></li>
         <li><a href="../about/index.html">About</a></li>
-        <li><a href="../us/index.html">U.S. Applications</a></li>
+        <li><a href="../us/index.html">U.S. / Active Schools</a></li>
         <li><a href="../international/index.html" aria-current="page">International Applications</a></li>
         <li><a href="../research/index.html">Research</a></li>
         <li><a href="../resources/index.html">Resources</a></li>
@@ -49,17 +49,35 @@
     <div class="map-box" id="partner-map">
       <p class="map-loading">Loading map…</p>
     </div>
-    <ul class="legend" aria-label="Map key">
-      <li><i style="background:#314D9E"></i>Live</li>
-      <li><i style="background:#6E5ACD"></i>Pilot</li>
-      <li><i style="background:#9C8FE0"></i>Translation and adaptation</li>
-      <li><i style="background:#F2CD31"></i>Interested</li>
+    <ul class="legend" id="partner-legend" aria-label="Map key">
+      <li>Exploring</li><li>Translating</li><li>Piloting</li><li>Implementing</li><li>Scaling</li>
     </ul>
     <div class="partner-grid" id="partner-list"></div>
-    <p style="margin-top:28px"><a class="btn btn-yellow" href="../join/index.html">Join and add your country</a></p>
+    <p style="margin-top:28px"><a class="btn btn-yellow" href="#join-intl">Join and add your country</a></p>
   </div>
 </section>
-<section class="section gray">
+<section class="section gray" id="join-intl">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Join the YAP International Community</p>
+      <h2>Five stages, from Exploring to Scaling</h2>
+      <p class="lede">Every partner country starts by exploring. The map colours each country by its stage, so the network can see how the YAP is growing. The United States is at the Scaling stage.</p>
+    </div>
+    <ol class="stage-strip" data-stages="intl" aria-label="Five stages for partner countries">
+      <li>Exploring</li><li>Translating</li><li>Piloting</li><li>Implementing</li><li>Scaling</li>
+    </ol>
+    <div class="card highlight" style="margin-top:28px">
+      <p class="meta">No obligation</p>
+      <h3>Bring the YAP to your country</h3>
+      <p>Tell us about your institution, your country and where you are today. You will be invited to join the <b>YAP International Community</b>, and our team will follow up personally. Your country appears on the map only with your permission and after the YAP team confirms the details.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" data-form="international" data-subject="Join the YAP International Community" href="mailto:yap@iastate.edu?subject=Join%20the%20YAP%20International%20Community">Join the YAP International Community</a>
+        <a class="btn btn-outline" href="../files/YAP-International-Flyer.pdf">International flyer (PDF)</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Page outline</p>
@@ -79,7 +97,7 @@
     <div class="card">
       <span class="todo">Coming soon</span>
       <h3>How to join</h3>
-      <p>1 Express interest, 2 Agreement, 3 Translation and adaptation, 4 Pilot, 5 Country page live.</p>
+      <p>Step by step from Exploring to Scaling: express interest, agreement, translation and adaptation, pilot, and a country page.</p>
     </div>
     <div class="card">
       <span class="todo">Coming soon</span>
@@ -136,6 +154,8 @@
     <p class="footer-credit">YAP was developed by the Physical Activity and Health Promotion Lab at Iowa State University.</p>
   </div>
 </footer>
+<script src="../data/stages.js"></script>
+<script src="../data/forms.js"></script>
 <script src="../data/webinars.js"></script>
 <script src="../data/news.js"></script>
 <script src="../data/partners.js"></script>

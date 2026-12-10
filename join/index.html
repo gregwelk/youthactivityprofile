@@ -21,7 +21,7 @@
       <ul>
         <li><a href="../index.html">Home</a></li>
         <li><a href="../about/index.html">About</a></li>
-        <li><a href="../us/index.html">U.S. Applications</a></li>
+        <li><a href="../us/index.html">U.S. / Active Schools</a></li>
         <li><a href="../international/index.html">International Applications</a></li>
         <li><a href="../research/index.html">Research</a></li>
         <li><a href="../resources/index.html">Resources</a></li>
@@ -40,14 +40,33 @@
 </section>
 <section class="section" id="register">
   <div class="wrap">
-    <div class="card highlight">
-      <p class="meta">Register</p>
-      <h3>Join the YAP user group</h3>
-      <!-- This is the Smartsheet form from the earlier YAP research site draft ("Join YAP Global Team").
-           Swap in the new user-group form URL when it is ready; it can also be embedded here. -->
-      <p>Tell us a little about yourself and how you would like to be involved.</p>
-      <a class="btn btn-primary" href="https://app.smartsheet.com/b/form/019a534e418144ada12bdc82287310f3" target="_blank" rel="noopener">Open the registration form</a>
+    <div class="section-head">
+      <p class="eyebrow">Community of Practice</p>
+      <h2>Three YAP communities</h2>
+      <p class="lede">Join the community that fits you. Each one shares webinars, examples and updates, and connects you with people doing the same work. Joining is free and there is no obligation.</p>
     </div>
+    <!-- Each button opens the matching Microsoft Form. The form links are in data/forms.js. -->
+    <div class="community">
+      <div class="card">
+        <p class="meta">Teachers and schools</p>
+        <h3>YAP ActiveSchools User Community</h3>
+        <p>For YAP Champions: teachers and schools using the YAP with students through Active Schools.</p>
+        <a class="btn btn-primary" href="../us/join/index.html">Join as a Champion</a>
+      </div>
+      <div class="card">
+        <p class="meta">Districts, state partners and researchers</p>
+        <h3>YAP ActiveSchools Partner Community</h3>
+        <p>For YAP Ambassadors (districts) and YAP Partners (state partners, organizations and researchers) supporting schools in the U.S.</p>
+        <a class="btn btn-primary" href="../us/join/index.html">Join as an Ambassador or Partner</a>
+      </div>
+      <div class="card intl-card">
+        <p class="meta">Outside the U.S.</p>
+        <h3>YAP International Community</h3>
+        <p>For researchers and institutions bringing the YAP to their country, from exploring and translating to scaling up.</p>
+        <a class="btn btn-primary" data-form="international" data-subject="Join the YAP International Community" href="mailto:yap@iastate.edu?subject=Join%20the%20YAP%20International%20Community">Join the International Community</a>
+      </div>
+    </div>
+    <p style="margin-top:24px;color:var(--muted)">U.S. schools that are ready to start can also request access directly on the YAP site at <a href="https://yap.activeschoolsus.org">yap.activeschoolsus.org</a>.</p>
   </div>
 </section>
 <div id="webinars"></div>
@@ -58,11 +77,6 @@
       <h2>What this page will cover</h2>
     </div>
     <div class="outline">
-    <div class="card">
-      <span class="todo">Coming soon</span>
-      <h3>Register</h3>
-      <p>A short form: your role, organization, country, and whether you are interested in school use, research or a country partnership.</p>
-    </div>
     <div class="card">
       <span class="todo">Coming soon</span>
       <h3>Webinar series</h3>
@@ -118,6 +132,8 @@
     <p class="footer-credit">YAP was developed by the Physical Activity and Health Promotion Lab at Iowa State University.</p>
   </div>
 </footer>
+<script src="../data/stages.js"></script>
+<script src="../data/forms.js"></script>
 <script src="../data/webinars.js"></script>
 <script src="../data/news.js"></script>
 <script src="../data/partners.js"></script>
