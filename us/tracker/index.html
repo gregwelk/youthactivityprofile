@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YAP Partnership map · Youth Activity Profile</title>
+<meta name="description" content="Map of schools, districts and partners in the YAP Partnership.">
+<link rel="icon" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<div class="preview-banner"><b>Preview:</b> this page is hidden. It is not in the menu and search engines are asked to skip it.</div>
+<a class="skip" href="#main">Skip to main content</a>
+<!-- ===== SITE HEADER (same on every page: if you change the menu, change it on every page) ===== -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../../index.html"><img src="../../assets/img/yap-wordmark.png" width="520" height="107" alt="Youth Activity Profile home"></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    <nav id="main-nav" class="main-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../../about/index.html">About</a></li>
+        <li><a href="../../us/index.html" aria-current="page">U.S. / Active Schools</a></li>
+        <li><a href="../../international/index.html">International Applications</a></li>
+        <li><a href="../../research/index.html">Research</a></li>
+        <li><a href="../../resources/index.html">Resources</a></li>
+        <li><a class="nav-cta" href="../../join/index.html">Join the Community</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="crumbs"><a href="../../us/index.html">U.S. / Active Schools</a></p>
+    <h1>YAP Partnership map</h1>
+    <p>Schools, districts and partners across the U.S. using the YAP, and where each one is on the path from Exploring to Sustaining.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <!-- The map and the board are built from data/us-partnership.csv by assets/js/us-tracker.js.
+         Add ?demo to the address to see made-up example entries while the list is empty. -->
+    <div class="filters" role="group" aria-label="Show">
+      <button type="button" data-role="" aria-pressed="true">Everyone</button>
+      <button type="button" data-role="Champion" aria-pressed="false">Champions (schools)</button>
+      <button type="button" data-role="Ambassador" aria-pressed="false">Ambassadors (districts)</button>
+      <button type="button" data-role="Partner" aria-pressed="false">Partners</button>
+    </div>
+    <div class="map-box" id="us-map"><p class="map-loading">Loading map…</p></div>
+    <ul class="map-stats" id="us-stats"></ul>
+    <p class="small" id="us-note" style="color:var(--muted);margin-top:10px"></p>
+    <div class="board" id="us-board" aria-live="polite"></div>
+    <div class="aside" style="margin-top:30px"><p>Want your school on the map? <a href="../../us/join/index.html">Join the YAP Partnership</a> and tick the box to be recognized. To change your stage later, fill in the form again with the same school name.</p></div>
+  </div>
+</section>
+</main>
+
+<!-- ===== SITE FOOTER (same on every page) =====
+     The "Youth Activity Profile / Copyright" block and the links in the first two columns
+     are copied from the footer of yap.activeschoolsus.org (checked Dec 10, 2026). Keep them as they are. -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <section>
+        <h2>Youth Activity Profile</h2>
+        <p><em>Designed for Kids | Developed for Schools.</em></p>
+        <p>Questions? Email <a href="mailto:yap@iastate.edu">yap@iastate.edu</a></p>
+      </section>
+      <section>
+        <h2>Iowa State University</h2>
+        <ul>
+          <li><a href="https://www.iastate.edu">Iowa State University</a></li>
+          <li><a href="https://www.kin.hs.iastate.edu/">Department of Kinesiology</a></li>
+          <li><a href="https://www.cssm.iastate.edu">Center for Survey Statistics and Methodology</a></li>
+        </ul>
+      </section>
+      <section>
+        <h2>Active Schools</h2>
+        <ul>
+          <li><a href="https://yap.activeschoolsus.org">Log in to the YAP</a></li>
+          <li><a href="https://twitter.com/ActiveSchoolsUS">Twitter</a></li>
+          <li><a href="https://www.linkedin.com/in/active-schools-us-b79556145">LinkedIn</a></li>
+          <li><a href="https://instagram.com/activeschoolsus">Instagram</a></li>
+          <li><a href="https://www.youtube.com/channel/UCEF2601HWTZLnIVz3ylRy7g">YouTube</a></li>
+        </ul>
+      </section>
+      <section>
+        <p>Youth Activity Profile<br>
+        Copyright &copy; 2012-<span class="year">2026</span><br>
+        Department of Kinesiology<br>
+        Iowa State University<br>
+        All rights reserved.</p>
+      </section>
+    </div>
+    <p class="footer-credit">YAP was developed by the Physical Activity and Health Promotion Lab at Iowa State University.</p>
+  </div>
+</footer>
+<script src="../../data/stages.js"></script>
+<script src="../../data/forms.js"></script>
+<script src="../../data/webinars.js"></script>
+<script src="../../data/news.js"></script>
+<script src="../../data/partners.js"></script>
+<script src="../../data/publications.js"></script>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/us-tracker.js"></script>
+</body>
+</html>

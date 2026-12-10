@@ -7,8 +7,10 @@
   if (!box) return;
   var partners = (window.YAP && YAP.partners) || [];
 
-  // Status → colour (keep in step with the legend in international/index.html)
-  var COLORS = { 'Live': '#314D9E', 'Pilot': '#6E5ACD', 'Translation': '#9C8FE0', 'Interested': '#F2CD31' };
+  // Status → colour: the five international stages and their colours are in data/stages.js
+  var STAGES = (window.YAP && YAP.stages && YAP.stages.intl) || [];
+  function colorOf(status) { return YAP.stageColor ? YAP.stageColor(STAGES, status) : '#314D9E'; }
+  function stageOf(status) { return (YAP.stageAliases && YAP.stageAliases[status]) || status || 'Exploring'; }
   var LAND = '#DCDDE5';
 
   // Spellings people often use → the name in the map data
@@ -34,9 +36,9 @@
       list.innerHTML = '<p>Partner countries will appear here as they join.</p>';
     } else {
       list.innerHTML = partners.slice().sort(function (a, b) { return a.country.localeCompare(b.country); }).map(function (p) {
-        var c = COLORS[p.status] || COLORS.Interested;
+        var c = colorOf(p.status);
         return '<div class="partner-card" style="border-top-color:' + c + '">' +
-          '<p class="meta">' + esc(p.status || 'Interested') + '</p>' +
+          '<p class="meta">' + esc(stageOf(p.status)) + '</p>' +
           '<h3>' + (p.page ? '<a href="' + esc(p.page) + '">' + esc(p.country) + '</a>' : esc(p.country)) + '</h3>' +
           (p.institution ? '<p>' + esc(p.institution) + '</p>' : '') +
           (p.contact ? '<p class="small">Lead: ' + esc(p.contact) + '</p>' : '') +
@@ -44,6 +46,12 @@
           '</div>';
       }).join('');
     }
+  }
+
+  // ----- Map key, built from the stage list -----
+  var legend = document.getElementById('partner-legend');
+  if (legend && STAGES.length) {
+    legend.innerHTML = STAGES.map(function (st) { return '<li><i style="background:' + colorOf(st.name) + '"></i>' + esc(st.name) + '</li>'; }).join('');
   }
 
   // ----- The map -----
@@ -75,14 +83,14 @@
         .attr('d', path)
         .attr('fill', function (f) {
           var p = byName[f.properties.name.toLowerCase()];
-          if (p) { found[f.properties.name.toLowerCase()] = 1; return COLORS[p.status] || COLORS.Interested; }
+          if (p) { found[f.properties.name.toLowerCase()] = 1; return colorOf(p.status); }
           return LAND;
         })
         .attr('stroke', '#fff').attr('stroke-width', 0.5)
         .on('mousemove', function (ev, f) {
           var p = byName[f.properties.name.toLowerCase()];
           if (!p) { tip.hidden = true; return; }
-          tip.innerHTML = '<strong>' + esc(p.country) + '</strong>' + (p.institution ? '<br>' + esc(p.institution) : '') + '<br><span>' + esc(p.status || 'Interested') + '</span>';
+          tip.innerHTML = '<strong>' + esc(p.country) + '</strong>' + (p.institution ? '<br>' + esc(p.institution) : '') + '<br><span>' + esc(stageOf(p.status)) + '</span>';
           var r = box.getBoundingClientRect();
           tip.style.left = (ev.clientX - r.left + 12) + 'px'; tip.style.top = (ev.clientY - r.top + 12) + 'px'; tip.hidden = false;
         })

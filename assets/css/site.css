@@ -183,3 +183,81 @@ p{margin:0 0 1em}
 .partner-card .meta{font:700 .78rem var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--purple)}
 .partner-card .small{font-size:.9rem;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.map-box path{transition:none}}
+
+/* ---------- Topic cards: each card on a tab page opens its own sub-page ---------- */
+.topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media (max-width:760px){.topic-grid{grid-template-columns:1fr}}
+.topic{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:6px solid var(--blue);border-radius:var(--radius);padding:24px;text-decoration:none;color:var(--ink);transition:box-shadow .15s,transform .15s}
+a.topic:hover{box-shadow:0 6px 20px rgba(28,37,71,.12);transform:translateY(-2px);color:var(--ink)}
+.topic .icon{font-size:1.7rem;line-height:1;margin-bottom:10px}
+.topic p{color:var(--muted);flex:1}
+.topic .more{font:700 .95rem var(--display);color:var(--blue)}
+.topic.feature{grid-column:1/-1;border-top-color:var(--yellow)}
+.topic.feature p{color:var(--ink);flex:none}
+.topic.feature .btn-row{margin-top:8px}
+.topic.partners{border-top-color:var(--purple)}
+
+/* ---------- Sub-pages ---------- */
+.crumbs{font:600 .88rem var(--display);margin:0 0 14px;opacity:.9}
+.crumbs a{color:#fff}
+.prose{max-width:760px}
+.prose h2{margin-top:1.4em}
+.prose h2:first-child{margin-top:0}
+.prose ul,.prose ol{padding-left:1.3em}
+.prose li{margin:.35em 0}
+.aside{background:var(--yellow-soft);border-left:6px solid var(--yellow);border-radius:8px;padding:16px 20px;margin:24px 0}
+.aside p:last-child{margin:0}
+.steps-list{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps-list li{counter-increment:s;position:relative;padding:4px 0 18px 58px}
+.steps-list li::before{content:counter(s);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;background:var(--blue);color:var(--yellow);font:800 1.1rem/40px var(--display);text-align:center}
+.steps-list h3{margin:.25em 0 .3em}
+.doc-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.doc-list a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.doc-list a:hover{border-color:var(--blue)}
+.doc-list b{display:block;font-family:var(--display);color:var(--blue)}
+.doc-list span{font-size:.9rem;color:var(--muted)}
+details.faq{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:10px 0}
+details.faq summary{font:700 1rem var(--display);color:var(--blue);cursor:pointer}
+details.faq p{margin:.7em 0 0}
+
+/* ---------- Adoption stages: five steps, left to right ---------- */
+.stage-strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;list-style:none;padding:0;margin:0}
+.stage-strip li{position:relative;border-radius:10px;padding:16px 14px 14px;min-height:120px}
+.stage-strip li b{display:block;font:800 1rem var(--display);margin-bottom:4px}
+.stage-strip li span{font-size:.9rem;line-height:1.35;display:block}
+.stage-strip li small{display:block;font:700 .72rem var(--display);letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin-bottom:4px}
+.stage-strip li.dark{color:#fff}
+.stage-strip li.light{color:var(--ink)}
+@media (max-width:860px){.stage-strip{grid-template-columns:1fr}.stage-strip li{min-height:0}}
+
+/* ---------- Partnership roles ---------- */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:860px){.roles{grid-template-columns:1fr}}
+.role{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.role .meta{font:700 .78rem var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--purple);margin:0 0 4px}
+.role p:last-child{margin:0;color:var(--muted)}
+.community{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media (max-width:860px){.community{grid-template-columns:1fr}}
+.community .card{display:flex;flex-direction:column}
+.community .card p{flex:1}
+.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;transform:none}
+
+/* ---------- U.S. tracker map (hidden page for now) ---------- */
+.preview-banner{background:#1C2547;color:#fff;font:600 .9rem var(--display);text-align:center;padding:8px 12px}
+.preview-banner b{color:var(--yellow)}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:26px}
+@media (max-width:960px){.board{grid-template-columns:1fr}}
+.board-col{background:var(--bg);border-radius:12px;overflow:hidden}
+.board-col h3{margin:0;padding:10px 12px;font-size:.95rem}
+.board-col h3 em{font-style:normal;font-weight:600;opacity:.85}
+.board-col ul{list-style:none;margin:0;padding:10px;display:grid;gap:8px}
+.board-col li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.92rem;line-height:1.35}
+.board-col li b{display:block;color:var(--blue);font-family:var(--display);font-size:.92rem}
+.board-col li .r{font:700 .7rem var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--purple)}
+.board-col .empty{color:var(--muted);font-style:italic;background:none;border:0;padding:4px 2px}
+.map-stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:16px 0 0;padding:0;list-style:none;font:700 1rem var(--display);color:var(--blue)}
+.map-stats b{font-size:1.6rem;color:var(--ink);margin-right:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.filters button{font:700 .85rem var(--display);border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:6px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--blue);color:#fff}
+#us-map.failed .map-loading::after{content:" The map could not load. The list below shows everyone on the map."}

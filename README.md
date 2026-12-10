@@ -9,12 +9,20 @@ MoveYourWayIA.org: plain HTML and CSS, no build step, hosted free on GitHub Page
 | Path | What it is |
 |---|---|
 | `index.html` | **Home** page (built) |
-| `about/`, `us/`, `international/`, `research/`, `resources/`, `join/` | The other six pages. Each `index.html` is a placeholder with the planned outline. |
+| `about/`, `us/`, `international/`, `research/`, `resources/`, `join/` | The other six pages (tabs). Pages still marked "Coming soon" are outlines. |
+| `us/active-schools/`, `us/get-access/`, `us/cspap/`, `us/guides/` | The sub-pages opened by the cards on the U.S. / Active Schools tab. |
+| `us/join/` | **Join the YAP Partnership** (Champion / Ambassador / Partner, five stages). Linked from the Active Schools Partners card. |
+| `us/tracker/` | **YAP Partnership map. Hidden:** not in the menu or linked anywhere, and search engines are asked to skip it. Add `?demo` to the address to preview it with made-up entries. |
+| `files/` | PDFs: guides, sample reports, paper copy, flyers. |
+| `docs/forms-setup.md` | How to build the two join forms, the welcome emails (Send As yap@iastate.edu) and the map's auto-update. |
+| `tools/partner_records.py` | Used by Claude: merges international form responses into the partner spreadsheet and rebuilds the Approval Record. |
 | `assets/css/site.css` | All styles. Brand colors are at the top (`EDIT HERE`). |
 | `assets/js/site.js` | Small script: mobile menu, YouTube embed, and the lists from `data/`. |
 | `assets/js/partner-map.js` | The partner-country map on the International page (reads `data/partners.js`; replaces the R/Quarto map). |
 | `assets/img/` | Wordmark, hero photo (cropped from the Kid profile banner), globe motif. |
-| `data/*.js` | Lists that change often: webinars, news, partner countries, publications. See `data/README.md`. |
+| `data/*.js` | Lists that change often: webinars, news, partner countries, publications, the five adoption stages (`stages.js`) and the form links (`forms.js`). See `data/README.md`. |
+| `data/us-partnership.csv` | Schools, districts and partners on the YAP Partnership map. Updated automatically by the GitHub Action from the join form. |
+| `.github/` | The Action that updates the partnership map (same idea as the MoveYourWayIA pledge map). |
 | `favicon.png` | Browser tab icon. |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
 
@@ -31,6 +39,17 @@ Open the file in VS Code and use Find (Ctrl+F):
 - **Add a webinar, news item, partner country or paper:** open the matching file in `data/`, copy a line, change the values.
 - **Show the 30-second video:** upload `YAP_30sVideoOne_v2a.mp4` to the YAP YouTube channel, then in `index.html` search for `data-youtube-id=""` and paste the video ID between the quotes. Never commit MP4 files.
 - **Change the menu or footer:** they are repeated on every page. In VS Code use **Edit → Replace in Files** (Ctrl+Shift+H) so all seven pages change together.
+
+## Editing card text (the "Site Content" folders)
+
+On Greg's computer, `Documents\Claude\YAP\Website\Site Content\` has one folder per tab and one Word file per card.
+Edit a file, save it, and tell Claude which ones changed. Claude copies the text into the pages.
+
+## Showing the partnership map
+
+When there is enough on it: in `us/index.html`, in the Active Schools Partners card, add a second button
+`<a class="btn btn-outline" href="../us/tracker/index.html">See the map</a>`, and in `us/tracker/index.html` delete the
+`<meta name="robots" ...>` line and the "Preview" banner line.
 
 ## Rules (from CLAUDE.md)
 
