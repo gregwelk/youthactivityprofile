@@ -164,3 +164,22 @@ p{margin:0 0 1em}
 .site-footer li{margin:4px 0}
 .footer-credit{border-top:1px solid rgba(255,255,255,.15);margin-top:32px;padding-top:18px;color:#C9CDE0}
 @media (max-width:600px){.factbar ul{display:grid;grid-template-columns:1fr;justify-content:start;gap:6px;padding:16px 0}}
+
+/* ---------- Partner map (International Applications) ---------- */
+.map-box{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px;min-height:200px}
+.map-box svg{display:block;width:100%;height:auto}
+.map-box path{transition:opacity .15s}
+.map-box .map-loading{color:var(--muted);padding:60px 0;text-align:center}
+.map-box.ready .map-loading{display:none}
+.map-box.failed .map-loading::after{content:" The map could not load. The list below shows every partner country."}
+.map-tip{position:absolute;pointer-events:none;background:#1C2547;color:#fff;font-size:.88rem;padding:8px 10px;border-radius:8px;max-width:240px;line-height:1.35;z-index:2}
+.map-tip span{color:var(--yellow);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;padding:0;margin:14px 0 0;font-size:.92rem}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.partner-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:28px}
+.partner-card{background:#fff;border-radius:var(--radius);padding:18px;border:1px solid var(--line);border-top:6px solid var(--blue)}
+.partner-card h3{margin:.1em 0 .3em}
+.partner-card p{margin:0 0 .3em}
+.partner-card .meta{font:700 .78rem var(--display);text-transform:uppercase;letter-spacing:.08em;color:var(--purple)}
+.partner-card .small{font-size:.9rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.map-box path{transition:none}}

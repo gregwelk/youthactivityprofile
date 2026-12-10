@@ -1,8 +1,9 @@
-/* International partner countries (International Applications page).
+/* Partner countries: shown on the International Applications map and directory.
    ONLY add a country after Greg has approved it for public listing.
-   status: "Interested", "Translation", "Pilot" or "Live" */
+   country: use the common English name (e.g. "Brazil", "Czech Republic", "United Kingdom").
+   status: "Live", "Pilot", "Translation" or "Interested" (sets the colour on the map).
+   contact, languages, page and publications are optional. */
 window.YAP = window.YAP || {};
 YAP.partners = [
-  // Example line (copy, then fill in):
-  // { country: "Country name", institution: "Lead institution", languages: ["Language"], status: "Pilot", page: "/international/country-name/", publications: [] },
+  { country: "United States", institution: "Iowa State University (home of the YAP)", status: "Live" },
 ];

@@ -12,6 +12,7 @@ MoveYourWayIA.org: plain HTML and CSS, no build step, hosted free on GitHub Page
 | `about/`, `us/`, `international/`, `research/`, `resources/`, `join/` | The other six pages. Each `index.html` is a placeholder with the planned outline. |
 | `assets/css/site.css` | All styles. Brand colors are at the top (`EDIT HERE`). |
 | `assets/js/site.js` | Small script: mobile menu, YouTube embed, and the lists from `data/`. |
+| `assets/js/partner-map.js` | The partner-country map on the International page (reads `data/partners.js`; replaces the R/Quarto map). |
 | `assets/img/` | Wordmark, hero photo (cropped from the Kid profile banner), globe motif. |
 | `data/*.js` | Lists that change often: webinars, news, partner countries, publications. See `data/README.md`. |
 | `favicon.png` | Browser tab icon. |

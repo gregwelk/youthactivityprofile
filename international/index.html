@@ -38,6 +38,27 @@
     <p>A standardized, school-embedded tool for youth physical activity assessment and surveillance, with built-in translation.</p>
   </div>
 </section>
+<section class="section" id="partners" aria-labelledby="map-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Partner countries</p>
+      <h2 id="map-title">Where the YAP is used</h2>
+      <p class="lede">Each country that joins the YAP network appears on the map and in the directory below. Hover over a country to see its lead institution.</p>
+    </div>
+    <!-- The map and the cards are built from data/partners.js. To add a country, add one line there. -->
+    <div class="map-box" id="partner-map">
+      <p class="map-loading">Loading map…</p>
+    </div>
+    <ul class="legend" aria-label="Map key">
+      <li><i style="background:#314D9E"></i>Live</li>
+      <li><i style="background:#6E5ACD"></i>Pilot</li>
+      <li><i style="background:#9C8FE0"></i>Translation and adaptation</li>
+      <li><i style="background:#F2CD31"></i>Interested</li>
+    </ul>
+    <div class="partner-grid" id="partner-list"></div>
+    <p style="margin-top:28px"><a class="btn btn-yellow" href="../join/index.html">Join and add your country</a></p>
+  </div>
+</section>
 <section class="section gray">
   <div class="wrap">
     <div class="section-head">
@@ -120,5 +141,6 @@
 <script src="../data/partners.js"></script>
 <script src="../data/publications.js"></script>
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/partner-map.js"></script>
 </body>
 </html>
