@@ -33,7 +33,7 @@ Description: *A no-obligation first step for U.S. schools, districts and partner
 | 11 | Are you enrolled in Active Schools? | Choice | Yes · No · Not sure |
 | 12 | May we recognize your school, district or organization on the YAP Partnership map? | Choice, required | Yes · No |
 | 13 | May we show your name as the contact on the map? | Choice | Yes · No (only shows if Q12 is Yes; never your email) |
-| 14 | Join the YAP Community of Practice? | Choice, required | Yes · No · *Champions join the YAP ActiveSchools User Community; Ambassadors and Partners join the YAP ActiveSchools Partner Community* |
+| 14 | Join the YAP Community of Practice? | Choice, required | Yes · No · *Champions and Ambassadors join the YAP ActiveSchools User Community; Partners join the YAP ActiveSchools Partner Community* |
 | 15 | How did you hear about the YAP? | Text | |
 | 16 | Anything else we should know? | Long text | |
 
@@ -83,7 +83,7 @@ Make one flow per form: **Power Automate → Create → Automated cloud flow →
 2. **Send an email from a shared mailbox (V2)** (Office 365 Outlook). Mailbox address: `yap@iastate.edu`.
    To: the "Your email" answer. You need *Send As* permission on yap@iastate.edu (ask ISU IT if the action is refused;
    it is the same permission you use for moveyourway@iastate.edu).
-   Use a **Condition** (or **Switch** on "How are you joining?") to pick the right message below.
+   Use a **Condition**: the role answer **does not contain** `Partner` → True sends the User Community message (Champions and Ambassadors), False sends the Partner Community message.
 3. **Send an email from a shared mailbox (V2)** to the YAP team (yap@iastate.edu): subject
    `New YAP member: <name> (<role>, <state or country>)`, with all the answers in the body.
 4. Form 1 only: **Condition**: "May we recognize …" is equal to `Yes` → **HTTP** (or copy the GitHub step from the
@@ -110,7 +110,7 @@ Make one flow per form: **Power Automate → Create → Automated cloud flow →
    It drops the contact name unless `show_contact` is Yes, and skips the whole entry unless `show_on_map` is Yes.
    You can also add, change or remove an entry by hand: GitHub → **Actions → Update YAP Partnership map → Run workflow**.
 
-### Message: YAP ActiveSchools User Community (Champions)
+### Message: YAP ActiveSchools User Community (Champions and Ambassadors)
 
 > **Subject:** Welcome to the YAP Partnership, YAP Champion!
 >
@@ -126,7 +126,7 @@ Make one flow per form: **Power Automate → Create → Automated cloud flow →
 > The YAP Team, Physical Activity and Health Promotion Lab, Iowa State University
 > yap@iastate.edu
 
-### Message: YAP ActiveSchools Partner Community (Ambassadors and Partners)
+### Message: YAP ActiveSchools Partner Community (Partners)
 
 > **Subject:** Welcome to the YAP Partnership
 >
