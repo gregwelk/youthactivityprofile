@@ -20,7 +20,7 @@ Owners: Greg Welk (Iowa State University, PAHP Lab) and Madhawa Perera (Ph.D. st
 
 ## 3. Core messages (use consistently in the copy)
 - **Assess *and* promote** physical activity: the tool also teaches students about their own activity.
-- Tagline: **"Designed for Kids | Developed for Schools."**
+- Tagline: **"Designed for Schools, Developed for Kids."**
 - **Calibrated self-report:** the YAP is calibrated against accelerometry, giving group-level estimates for school time, out-of-school time and sedentary time.
 - The 15 items: Q1–5 school-time PA, Q6–10 out-of-school PA, Q11–15 sedentary. Embedded behavioral surveys are based on the YPAP model (Welk, 1999).
 - **Value at every level:** students (awareness), teachers (pedagogy), schools (CSPAP planning and evaluation), districts and public health (surveillance), researchers.
