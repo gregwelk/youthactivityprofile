@@ -261,3 +261,10 @@ details.faq p{margin:.7em 0 0}
 .filters button{font:700 .85rem var(--display);border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:6px 14px;cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--blue);color:#fff}
 #us-map.failed .map-loading::after{content:" The map could not load. The list below shows everyone on the map."}
+
+/* ---------- Home hero: "Designed for Schools, Developed for Kids." banner (YAP Banners NEW) ---------- */
+.hero-photo img[src*="hero-banner-kids"]{clip-path:polygon(0 0,100% 0,72% 100%,0 100%);object-position:40% center}
+.banner-head{color:var(--ink);font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.08}
+.banner-head span:nth-child(2),.banner-head span:nth-child(4){padding-left:.6em}
+.banner-head .you{padding:.04em .22em}
+@media (max-width:860px){.hero-photo img[src*="hero-banner-kids"]{clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}}

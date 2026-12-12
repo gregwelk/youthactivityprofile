@@ -19,7 +19,7 @@ MoveYourWayIA.org: plain HTML and CSS, no build step, hosted free on GitHub Page
 | `assets/css/site.css` | All styles. Brand colors are at the top (`EDIT HERE`). |
 | `assets/js/site.js` | Small script: mobile menu, YouTube embed, and the lists from `data/`. |
 | `assets/js/partner-map.js` | The partner-country map on the International page (reads `data/partners.js`; replaces the R/Quarto map). |
-| `assets/img/` | Wordmark, hero photo (cropped from the Kid profile banner), globe motif. |
+| `assets/img/` | Wordmark, Home hero photo (the photo half of `YAP Banners NEW/YAP Banner - Concept.png`; the words are live text), globe motif. |
 | `data/*.js` | Lists that change often: webinars, news, partner countries, publications, the five adoption stages (`stages.js`) and the form links (`forms.js`). See `data/README.md`. |
 | `data/us-partnership.csv` | Schools, districts and partners on the YAP Partnership map. Updated automatically by the GitHub Action from the join form. |
 | `.github/` | The Action that updates the partnership map (same idea as the MoveYourWayIA pledge map). |
@@ -37,7 +37,7 @@ Open the file in VS Code and use Find (Ctrl+F):
 
 - **Change wording:** search for the current text and type over it.
 - **Add a webinar, news item, partner country or paper:** open the matching file in `data/`, copy a line, change the values.
-- **Show the 30-second video:** upload `YAP_30sVideoOne_v2a.mp4` to the YAP YouTube channel, then in `index.html` search for `data-youtube-id=""` and paste the video ID between the quotes. Never commit MP4 files.
+- **Change the Home video:** it plays the full YAP video from the YAP YouTube channel (ID `eDmUuRfV4kA`). To swap in another (e.g. the 30-second video once it is uploaded), in `index.html` search for `data-youtube-id=` and paste the new video ID between the quotes. Never commit MP4 files.
 - **Change the menu or footer:** they are repeated on every page. In VS Code use **Edit → Replace in Files** (Ctrl+Shift+H) so all seven pages change together.
 
 ## Editing card text (the "Site Content" folders)
